@@ -14,6 +14,7 @@ class Settings:
     audit_path: Path = Path(".support-agent/requests.jsonl")
     confidence_threshold: float = 0.25
     input_cost_per_million: float = 0.0
+    embedding_cost_per_million: float = 0.0
     output_cost_per_million: float = 0.0
 
     @classmethod
@@ -34,5 +35,6 @@ class Settings:
             audit_path=Path(os.getenv("AUDIT_LOG_PATH", ".support-agent/requests.jsonl")),
             confidence_threshold=threshold,
             input_cost_per_million=float(os.getenv("INPUT_COST_PER_MILLION", "0")),
+            embedding_cost_per_million=float(os.getenv("EMBEDDING_COST_PER_MILLION", "0")),
             output_cost_per_million=float(os.getenv("OUTPUT_COST_PER_MILLION", "0")),
         )

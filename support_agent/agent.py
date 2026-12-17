@@ -122,10 +122,6 @@ class SupportAgent:
         results = state["results"]
         context = "\n\n".join(f"[{result.source}]\n{result.content}" for result in results)
         answer, usage = self.provider.answer(state["question"], context)
-        usage = Usage(
-            input_tokens=usage.input_tokens + state.get("embedding_tokens", 0),
-            output_tokens=usage.output_tokens,
-        )
         citations = [
             Citation(result.source, result.content[:240], round(result.score, 4))
             for result in results
@@ -133,7 +129,7 @@ class SupportAgent:
         sources = ", ".join(f"[{citation.source}]" for citation in citations)
         if sources and not all(f"[{citation.source}]" in answer for citation in citations):
             answer = f"{answer}\n\nSources: {sources}"
-        cost = self._estimate_cost(usage)
+        cost = self._estimate_cost(usage, state.get("embedding_tokens", 0))
         response = SupportResponse(answer, citations, False, None, state["request_id"], 0, cost)
         return {"response": response, "usage": usage}
 
@@ -169,10 +165,11 @@ class SupportAgent:
         )
         return {"response": response}
 
-    def _estimate_cost(self, usage: Usage) -> float:
+    def _estimate_cost(self, usage: Usage, embedding_tokens: int = 0) -> float:
         settings = self.settings
         return (
             usage.input_tokens * settings.input_cost_per_million
+            + embedding_tokens * settings.embedding_cost_per_million
             + usage.output_tokens * settings.output_cost_per_million
         ) / 1_000_000
 

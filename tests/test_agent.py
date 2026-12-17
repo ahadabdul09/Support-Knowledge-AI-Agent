@@ -88,6 +88,7 @@ class AgentTests(unittest.TestCase):
                     database_path=Path(directory) / "vectors.sqlite3",
                     audit_path=path,
                     input_cost_per_million=1,
+                    embedding_cost_per_million=3,
                     output_cost_per_million=2,
                 ),
                 provider=FakeProvider(),
@@ -97,7 +98,7 @@ class AgentTests(unittest.TestCase):
             response = agent.ask("How do I reset my password?")
             self.assertFalse(response.escalated)
             self.assertIn("[guide.md#1]", response.answer)
-            self.assertEqual(response.estimated_cost_usd, 0.000032)
+            self.assertEqual(response.estimated_cost_usd, 0.000036)
             self.assertEqual(response.citations[0].source, "guide.md#1")
 
     def test_evaluation_metrics_leave_unreviewed_labels_unscored(self):

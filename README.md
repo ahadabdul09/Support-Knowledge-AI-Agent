@@ -43,8 +43,9 @@ requests are blocked as well.
 `AUDIT_LOG_PATH` defaults to `.support-agent/requests.jsonl`. Logs include a
 request ID, outcome, latency, estimated cost, citation count, and guardrail
 flags, but do not include prompts or generated answers. Configure
-`INPUT_COST_PER_MILLION` and `OUTPUT_COST_PER_MILLION` for the selected model to
-record cost estimates; they default to zero because model pricing varies.
+`INPUT_COST_PER_MILLION`, `EMBEDDING_COST_PER_MILLION`, and
+`OUTPUT_COST_PER_MILLION` to record cost estimates; they default to zero because
+model pricing varies.
 
 ## Evaluation
 
