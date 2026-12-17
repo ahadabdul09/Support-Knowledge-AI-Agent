@@ -1,0 +1,2 @@
+{"id":"password-reset","question":"How do I reset a forgotten password?","expected_sources":["account-access.md#chunk-1"]}
+{"id":"refund-window","question":"How long do I have to request a refund?","expected_sources":["billing.md#chunk-1"]}

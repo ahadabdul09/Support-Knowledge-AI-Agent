@@ -1,0 +1,4 @@
+.support-agent/
+.venv/
+__pycache__/
+*.py[cod]
